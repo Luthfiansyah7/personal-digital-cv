@@ -1,0 +1,6 @@
+import type { Achievement } from './types'
+export const achievements: Achievement[] = [
+  { slug: 'ipec-2024', competition: '1st Indonesian Polytechnic English Championship (IPEC) — Videography Challenge', year: '2024', award: '2nd Winner - Competent Category', organizer: 'Bakorma', role: 'Video Editor, Camera Operator 2, Director 2', certificate: "/assets/achievements/ipec-2024.pdf", gallery: [{"src": "/assets/achievements/ipec-2024-preview.png", "alt": "IPEC 2024 award certificate"}] },
+  { slug: 'ipec-2025', competition: '2nd Indonesian Polytechnic English Championship (IPEC) — Videography Challenge', year: '2025', award: '1st Winner - Competent Category', organizer: 'Bakorma', role: 'Video Editor, Camera Operator 2', certificate: "/assets/achievements/ipec-2025.jpg", gallery: [{"src": "/assets/achievements/ipec-2025-preview.jpg", "alt": "IPEC 2025 award certificate"}] },
+  { slug: 'ipec-2026', competition: '3rd Indonesian Polytechnic English Championship (IPEC) — Videography Challenge', year: '2026', award: 'Most Inspiring Video', organizer: 'Bakorma', role: 'Video Editor, Camera Operator, Director 2', certificate: "/assets/achievements/ipec-2026.pdf", gallery: [{"src": "/assets/achievements/ipec-2026-preview.png", "alt": "IPEC 2026 award certificate"}] },
+]
