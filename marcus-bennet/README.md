@@ -113,4 +113,21 @@ Backup sebelum batch ini: `../backups/portfolio-before-phase3-project-assets-202
 
 ### Placeholder lanjutan
 
-Smart Tracker: dua foto prototipe, PCB dan skematik. KRSRI: dua robot, PCB dan skematik dari aset Experience. Senyum di Usia Senja: thumbnail resmi. CCNA ITN, SRWE, Linux Unhatched: preview, PDF asli dan tanggal terbit dari dokumen. IPEC 2024/2025/2026: preview dan berkas penghargaan asli. Manifest sumber/salinan: `../tmp/remaining-assets/manifest.json`; seluruh 17 salinan identik dengan sumber. Build lulus; galeri desktop dan ponsel serta pembukaan PDF penghargaan diperiksa lokal. Estetika dan kode animasi tidak diubah. Belum deploy. ENSA menunggu konfirmasi penambahan entri baru. Video Smart Tracker dan tautan film dokumenter belum dipasang pada batch ini.
+Smart Tracker: dua foto prototipe, PCB dan skematik. KRSRI: dua robot, PCB dan skematik dari aset Experience. Senyum di Usia Senja: thumbnail resmi. CCNA ITN, SRWE, Linux Unhatched: preview, PDF asli dan tanggal terbit dari dokumen. IPEC 2024/2025/2026: preview dan berkas penghargaan asli. Manifest sumber/salinan: `../tmp/remaining-assets/manifest.json`; seluruh 17 salinan identik dengan sumber. Build lulus; galeri desktop dan ponsel serta pembukaan PDF penghargaan diperiksa lokal. Estetika dan kode animasi tidak diubah. Belum deploy. ENSA, video Smart Tracker, dan tautan film dokumenter dilengkapi pada tahap berikutnya.
+
+
+## Phase 4 - Bahasa EN / ID
+
+Bahasa pertama adalah Inggris. Pilihan disimpan dengan key `portfolio-language` di localStorage; kegagalan baca/tulis tidak menghalangi pergantian bahasa dalam sesi berjalan.
+
+- `src/i18n/id.ts`: kamus terjemahan Indonesia. Key adalah teks Inggris asli, value adalah terjemahannya. Tambahkan pasangan di sini saat memperbarui konten. Nama proyek, institusi, organisasi, dan judul resmi sertifikat tetap dalam bentuk aslinya.
+- Teks Inggris berasal dari `src/data/*.ts` dan label komponen. Pemanggilan `tr(...)` menerjemahkan teks saat render tanpa mengganti identitas data, slug, route, atau key komponen.
+- `src/i18n/Language.tsx`: context React, fungsi terjemahan, label dinamis, tombol EN/ID, pembaruan lang/title/meta description, serta penjagaan posisi scroll.
+- `src/i18n/preferences.ts`: pembacaan dan penyimpanan pilihan dengan fallback EN.
+- `scripts/check-language.cjs`: pemeriksaan preferensi pertama, persistensi, nilai tidak valid, serta storage yang ditolak/tidak tersedia. Jalankan `node scripts/check-language.cjs` dari folder aplikasi.
+
+Pilihan bahasa tersedia di navbar desktop, di bawah tombol hero ponsel, dan di dalam modal. Tombol native mendukung Tab/Enter/Space dan aria-pressed. Bahasa berubah tanpa refresh, mengulang loader, atau menutup modal; berkas PDF dan teks tertanam pada media tidak diterjemahkan.
+
+ENSA ditambahkan sebagai penyelesaian kursus bertanggal 24 Februari 2026, lengkap dengan PDF asli dan pratinjau. Video Smart Tracker 53,7 detik disalin utuh ke `public/assets/projects/smart-tracker/demo.mp4`, dapat diputar di modal (controls, playsInline, preload none, tanpa autoplay) atau dibuka tersendiri. Senyum di Usia Senja menautkan video YouTube yang diberikan pemilik.
+
+Validasi: TypeScript dan production build berhasil; tes preferensi lolos. Kedua bahasa diperiksa pada 320, 375, 768, 1024, 1440, dan 1920 piksel. Modal dan scroll halaman bertahan saat bahasa diganti, pilihan ID bertahan setelah refresh, Tab tetap berada dalam modal, serta Enter/Space dapat mengganti bahasa. Video lokal berhasil diputar dan tautan YouTube membuka judul film yang benar. Peringatan bundle Vite di atas 500 kB masih ada. Hanya pratinjau lokal, belum deploy.

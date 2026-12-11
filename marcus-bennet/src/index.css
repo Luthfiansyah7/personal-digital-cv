@@ -168,3 +168,10 @@
   .explorations .exploration-columns { position: relative; top: auto; }
   .exploration-columns .parallax-left, .exploration-columns .parallax-right { gap: 70px; padding-top: 0; }
 }
+
+.language-switch { align-items:center; gap:2px; border:1px solid hsl(var(--stroke)); border-radius:999px; padding:3px; width:max-content; background:hsl(var(--surface)); }
+.language-switch button { padding:7px 10px; border-radius:999px; font-size:11px; color:hsl(var(--muted)); }
+.language-switch .language-active { color:hsl(var(--text)); background:hsl(var(--stroke)); box-shadow:inset 0 0 0 1px #89aacc66; }
+.language-switch button:focus-visible { outline:2px solid #89aacc; outline-offset:2px; }
+.detail-title { overflow-wrap:anywhere; }
+html { overflow-anchor:none; }
